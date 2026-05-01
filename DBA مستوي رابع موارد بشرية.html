@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhD HRM | Suez Canal University 2026</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+    :root {
+        --scu-gold: #d4af37;
+        --scu-blue: #003366;
+        --neon-cyan: #00f2ff;
+        --glass: rgba(15, 23, 42, 0.95);
+        --success: #22c55e;
+        --danger: #ef4444;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #020617;
+        color: #fff;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: row; /* وضع الكمبيوتر */
+        min-height: 100vh;
+    }
+
+    /* --- Sidebar - القائمة الجانبية --- */
+    .sidebar {
+        width: 300px;
+        background: var(--glass);
+        border-left: 1px solid var(--scu-gold);
+        backdrop-filter: blur(20px);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 1000;
+        flex-shrink: 0;
+        transition: 0.5s ease; /* لإضافة نعومة عند الفلاش */
+    }
+
+    /* تأثير الفلاش للتنبيه عند الفتح */
+    .flash-alert {
+        animation: flash-animation 1.5s ease-in-out infinite;
+        border-left: 3px solid var(--scu-gold) !important;
+    }
+
+    @keyframes flash-animation {
+        0%, 100% { box-shadow: inset 0 0 0px var(--scu-gold); }
+        50% { box-shadow: inset 0 0 20px var(--scu-gold); background: rgba(212, 175, 55, 0.1); }
+    }
+
+    /* حركة اليد (الذهاب والإياب) */
+    .moving-hand {
+        display: inline-block;
+        animation: move-hand 1.2s infinite;
+        color: var(--scu-gold);
+        margin-left: 8px;
+    }
+
+    @keyframes move-hand {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-10px); }
+    }
+
+    .sidebar-brand {
+        padding: 25px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-group {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-label {
+        font-size: 0.75rem;
+        color: var(--scu-gold);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .nav-link {
+        padding: 12px 15px;
+        color: #cbd5e1;
+        text-decoration: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 10px;
+        transition: 0.3s;
+        margin-bottom: 5px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+        background: rgba(212, 175, 55, 0.15);
+        color: #fff;
+    }
+
+    /* --- Main Content - المحتوى الرئيسي --- */
+    .main-content {
+        flex: 1;
+        padding: 25px;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    .official-header {
+        background: linear-gradient(90deg, var(--scu-blue), #001f3f);
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid var(--scu-gold);
+        margin-bottom: 25px;
+        text-align: center;
+        position: relative;
+    }
+
+    .clock {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--scu-gold);
+        position: absolute;
+        top: 20px;
+        left: 25px;
+    }
+
+/* --- تحسينات لوحة التحكم الشاملة --- */
+
+.admin-box {
+    background: var(--glass);
+    padding: clamp(15px, 4vw, 30px); /* مسافة مرنة حسب حجم الشاشة */
+    border-radius: 20px;
+    border: 1px solid var(--neon-cyan);
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5); /* إضافة عمق */
+}
+
+/* تحسين الجدول ليكون متجاوباً حقاً */
+.table-container {
+    width: 100%;
+    overflow-x: auto; 
+    margin-bottom: 25px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.05);
+    /* تحسين شكل التمرير (Scrollbar) */
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan) transparent;
+}
+
+/* تنسيق شريط التمرير لمتصفحات Chrome/Edge */
+.table-container::-webkit-scrollbar { height: 6px; }
+.table-container::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 10px; }
+
+table {
+    width: 100%;
+    min-width: 600px; /* لضمان عدم تداخل النصوص في الشاشات الصغيرة */
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* تثبيت رأس الجدول أثناء التمرير */
+table thead th {
+    position: sticky;
+    top: 0;
+    background: #0f172a;
+    color: var(--scu-gold);
+    z-index: 2;
+    padding: 15px 10px;
+    font-size: 0.85rem;
+    border-bottom: 2px solid var(--scu-gold);
+}
+
+table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* تحسين شكل كروت الأسئلة داخل الإدارة */
+.admin-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.admin-card:hover {
+    border-color: var(--scu-gold) !important;
+    background: rgba(212, 175, 55, 0.05) !important;
+}
+
+.selected-card {
+    border: 1px solid var(--danger) !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+    position: relative;
+}
+
+/* أيقونة التحديد عند اختيار سؤال للحذف */
+.selected-card::after {
+    content: "\f057"; /* أيقونة X من FontAwesome */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: var(--danger);
+}
+
+/* تحسين حقول الإدخال */
+.admin-box input, .admin-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: 0.3s;
+}
+
+.admin-box input:focus {
+    border-color: var(--neon-cyan);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+}
+
+    /* --- Responsive Queries --- */
+    @media (max-width: 768px) {
+        body { flex-direction: column; }
+        .sidebar { width: 100%; height: auto; position: relative; border-left: none; border-bottom: 1px solid var(--scu-gold); }
+        .clock { position: static; margin-bottom: 10px; display: block; }
+        .stats-bar { flex-direction: column; align-items: center; position: static !important; }
+        .pill { width: 90%; text-align: center; }
+        .admin-box { position: fixed !important; top: 20%; left: 5%; right: 5%; width: 90% !important; z-index: 9999 !important; background: #0f172a; box-shadow: 0 0 30px rgba(0,0,0,1); }
+        .q-stream-card { padding: 15px; margin-bottom: 15px; }
+        .eval-panel div { font-size: 3.5rem !important; }
+    }
+
+    .sync-led { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-left: 5px; vertical-align: middle; }
+    .sync-green { background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .sync-red { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+    .sync-sync { background: var(--scu-gold); animation: pulse 1s infinite; }
+    @keyframes pulse { 0% {opacity: 1} 50% {opacity: 0.3} 100% {opacity: 1} }
+
+    .q-stream-card { background: var(--glass); border-radius: 20px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); animation: fadeIn 0.5s ease; }
+    .opt-btn { background: rgba(255,255,255,0.05); padding: 15px; margin-top: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; display: flex; justify-content: space-between; transition: 0.2s; }
+    .opt-btn.selected { border-color: var(--scu-gold); background: rgba(212, 175, 55, 0.1); }
+    .opt-btn.correct { background: var(--success) !important; color: white; border-color: var(--success); }
+    .opt-btn.wrong { background: var(--danger) !important; color: white; border-color: var(--danger); }
+    .locked { pointer-events: none; }
+
+    .stats-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 90; }
+    .pill { background: var(--glass); padding: 8px 18px; border-radius: 50px; border: 1px solid var(--scu-gold); font-size: 0.85rem; backdrop-filter: blur(10px); }
+    .eval-panel { background: linear-gradient(135deg, #001f3f, #020617); padding: 40px; border-radius: 25px; border: 2px solid var(--scu-gold); text-align: center; margin-top: 40px; }
+    .admin-box { background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid var(--neon-cyan); }
+    input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; background: #000; color: #fff; border: 1px solid #444; box-sizing: border-box; }
+    .btn-main { background: var(--scu-gold); color: #000; border: none; padding: 18px 30px; border-radius: 12px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s; }
+    .btn-main:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(212,175,55,0.3); }
+    .hidden { display: none !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header class="official-header">
+    <h3 style="margin:0; letter-spacing: 1px;">جامعة قناة السويس - كلية التجارة</h3>
+    
+    <div class="clock" id="clock">00:00:00</div>
+    
+    <div style="margin: 10px 0; font-size: 0.85rem; opacity: 0.9;">
+        <span>حالة الاتصال: <span id="sync-led" class="sync-led sync-red"></span></span>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px; margin: 15px 0; flex-wrap: wrap;">
+        
+        <div style="background: rgba(0, 242, 255, 0.1); border: 1px solid var(--neon-cyan); padding: 5px 12px; border-radius: 50px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-user-check" style="color: var(--neon-cyan);"></i>
+            <span style="font-size: 0.8rem; color: #eee;">المستخدمين:</span>
+            <span id="user-count" style="color: var(--neon-cyan); font-weight: bold;">...</span>
+        </div>
+
+        <div style="background: rgba(212, 175, 55, 0.1); border: 1px solid var(--scu-gold); padding: 5px 12px; border-radius: 50px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--scu-gold);"></i>
+            <span style="font-size: 0.8rem; color: #eee;">المحاولات:</span>
+            <span id="attempt-count" style="color: var(--scu-gold); font-weight: bold;">...</span>
+        </div>
+
+    </div>
+
+    <p style="color:var(--scu-gold); margin: 5px 0 0; font-size: 0.9rem; font-weight: 900; text-transform: uppercase; border-top: 1px solid rgba(212,175,55,0.2); pt-10px; display: inline-block; padding-top: 10px;">
+        دكتوراه إدارة الأعمال (DBA) - موارد بشرية - المستوى الرابع
+    </p>
+</header>
+
+<aside class="sidebar" id="sidebar-main">
+    <div class="sidebar-brand">
+        <i class="fa-solid fa-graduation-cap fa-3x" style="color:var(--scu-gold)"></i>
+        <h4 style="margin:10px 0 0;">SCU PhD 2026</h4>
+    </div>
+    <div class="nav-group">
+        <span class="nav-label">نظام الاختبارات</span>
+        <div id="btn-exam" class="nav-link active" onclick="switchMode('exam', event)"><i class="fa-solid fa-pen-to-square"></i> وضع الاختبار الفعلي</div>
+        <div id="btn-study" class="nav-link" onclick="switchMode('study', event)"><i class="fa-solid fa-book-open"></i> وضع المذاكرة (محلول)</div>
+    </div>
+    <div class="nav-group">
+        <span class="nav-label">اختر المادة العلمية</span>
+        <div id="subject-links">
+            <div style="text-align:center; padding:10px; opacity:0.5; font-size:0.8rem;">جاري التحميل...</div>
+        </div>
+    </div>
+    <div class="nav-group">
+        <span class="nav-label">الإدارة</span>
+        <div class="nav-link" onclick="loadAdmin()"><i class="fa-solid fa-user-shield"></i> لوحة التحكم</div>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div id="stats-area" class="stats-bar hidden">
+        <div class="pill">المادة: <span id="active-sub-name">-</span></div>
+        <div class="pill">المتبقي: <span id="rem-q">0</span></div>
+    </div>
+
+    <div id="content-area">
+        <div style="text-align:center; padding-top:100px; opacity:0.6;">
+            <i class="fa-solid fa-hand-pointer fa-4x" style="color:var(--scu-gold)"></i>
+            <h3>يرجى اختيار المادة من القائمة الجانبية لبدء الأسئلة</h3>
+        </div>
+    </div>
+
+    <div id="action-footer" class="hidden" style="margin-top:30px; padding-bottom: 50px;">
+        <button class="btn-main" onclick="submitFinalExam()">اعتماد النتيجة النهائية وعرض التقييم <i class="fa-solid fa-flag-checkered"></i></button>
+    </div>
+    <div id="evaluation-result" class="hidden"></div>
+</main>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzKiv0gdZyb9CZqKl8UHD2O-S5RvHsvaF0RdEfz2ADwgY6HvsZRpC5-t5AmaCMn7dVF/exec';
+let ALL_DATA = [];
+let USER_ANSWERS = {};
+let MODE = 'exam';
+let SHUFFLED_QUESTIONS = [];
+let ADMIN_DATA = [];
+let EDIT_INDEX = null;
+// --- الدوال الجديدة للزوار ---
+
+// 1. دالة جلب إجمالي عدد الزوار من السيرفر
+async function updateVisitorDisplay() {
+    try {
+        const res = await fetch(API_URL + '?action=getStats&nocache=' + new Date().getTime());
+        const result = await res.json();
+        if(result.status === "ok") {
+            document.getElementById('visitor-count').innerText = result.data;
+        }
+    } catch(e) { console.log("Stats fetch error"); }
+}
+
+// 1. دالة جلب إجمالي عدد الزوار من السيرفر
+async function updateVisitorDisplay() {
+    try {
+        const res = await fetch(API_URL + '?action=getStats&nocache=' + new Date().getTime());
+        const result = await res.json();
+        if(result.status === "ok") {
+            // تحديث العدادات بناءً على الـ IDs الموجودة في الهيدر
+            document.getElementById('user-count').innerText = result.data.users;
+            document.getElementById('attempt-count').innerText = result.data.attempts;
+        }
+    } catch(e) { console.log("Stats fetch error"); }
+}
+
+async function trackUser(subject) {
+    try {
+        // جلب الـ IP صامتاً من خلف الكواليس
+        const ipRes = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipRes.json();
+        const userIp = ipData.ip;
+
+        // معرفة هل هو مستخدم جديد (بناءً على المتصفح)
+        const visitorKey = 'scu_v2_before';
+        const isNew = !localStorage.getItem(visitorKey);
+        if (isNew) localStorage.setItem(visitorKey, 'true');
+
+        // إرسال البيانات للسيرفر
+        const res = await fetch(API_URL, { 
+            method: "POST", 
+            body: JSON.stringify({ 
+                action: "trackVisit", 
+                subject: subject, 
+                userName: userIp, // يتم تخزين الـ IP في عمود الاسم
+                isNewUser: isNew 
+            }) 
+        });
+        
+        const result = await res.json();
+        // تحديث العدادات فقط على واجهة المستخدم
+        if(result.status === "success") {
+            document.getElementById('user-count').innerText = result.data.users;
+            document.getElementById('attempt-count').innerText = result.data.attempts;
+        }
+    } catch(e) { 
+        console.log("Silent logging..."); // لا يظهر أي خطأ للمستخدم
+    }
+}
+
+// -----------------------
+// Clock
+setInterval(() => {
+    document.getElementById('clock').innerText = new Date().toLocaleTimeString('ar-EG');
+}, 1000);
+
+// Initialize
+window.onload = async () => {
+    toggleSync("sync");
+    // تفعيل الفلاش عند البداية لتنبيه المستخدم لاختيار الوضع والمادة
+    document.getElementById('sidebar-main').classList.add('flash-alert');
+// جلب إجمالي عدد الزوار فور فتح الصفحة
+    updateVisitorDisplay();
+    
+    try {
+        const res = await fetch(API_URL + '?nocache=' + new Date().getTime());
+        ALL_DATA = await res.json();
+        ALL_DATA = ALL_DATA.filter(q => q.question && q.question.trim() !== "");
+        refreshSubjects();
+        toggleSync("ok");
+    } catch(e) {
+        toggleSync("error");
+    }
+};
+
+function toggleSync(state){
+    const led = document.getElementById('sync-led');
+    led.className = "sync-led";
+    if(state === "ok") led.classList.add('sync-green');
+    else if(state === "error") led.classList.add('sync-red');
+    else led.classList.add('sync-sync');
+}
+
+function refreshSubjects() {
+    const subs = [...new Set(ALL_DATA.map(q => q.subject))];
+    const container = document.getElementById('subject-links');
+    // إضافة اليد المتحركة بجانب كل مادة لتوجيه المستخدم
+    container.innerHTML = subs.map(s => `
+        <div class="nav-link sub-item" onclick="startContent('${s}', event)">
+            <i class="fa-solid fa-hand-point-left moving-hand"></i>
+            <i class="fa-solid fa-chevron-left"></i> ${s}
+        </div>`).join('');
+}
+
+function switchMode(type, ev) {
+    MODE = type;
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    ev.currentTarget.classList.add('active');
+    document.getElementById('content-area').innerHTML = `<div style="text-align:center; padding-top:100px; opacity:0.6;"><h3>تم تغيير الوضع إلى (${MODE === 'exam' ? 'الاختبار' : 'المذاكرة'}). اختر المادة مرة أخرى.</h3></div>`;
+    document.getElementById('action-footer').classList.add('hidden');
+    document.getElementById('stats-area').classList.add('hidden');
+    document.getElementById('evaluation-result').classList.add('hidden');
+    
+    // إعادة تفعيل الفلاش عند تغيير الوضع للتنبيه باختيار المادة
+    document.getElementById('sidebar-main').classList.add('flash-alert');
+}
+
+function startContent(sub, ev) {
+    trackUser(sub); 
+    
+    document.getElementById('sidebar-main').classList.remove('flash-alert');
+    
+    document.querySelectorAll('.sub-item').forEach(el => el.classList.remove('active'));
+    if(ev) ev.currentTarget.classList.add('active');
+
+    const filtered = ALL_DATA.filter(q => q.subject === sub);
+    SHUFFLED_QUESTIONS = [...filtered].sort(() => Math.random() - 0.5);
+    USER_ANSWERS = {};
+    
+    document.getElementById('active-sub-name').innerText = sub;
+    document.getElementById('stats-area').classList.remove('hidden');
+    document.getElementById('evaluation-result').classList.add('hidden');
+    document.getElementById('content-area').classList.remove('hidden');
+    document.getElementById('rem-q').innerText = SHUFFLED_QUESTIONS.length;
+
+    document.getElementById('content-area').innerHTML = SHUFFLED_QUESTIONS.map((q, i) => {
+        const correctVal = String(q.correct).trim();
+        const opt1Val = String(q.opt1).trim();
+        const opt2Val = String(q.opt2).trim();
+
+        // ملاحظة: في وضع المذاكرة، لم نعد نلون الإجابات مسبقاً، بل ننتظر ضغطة المستخدم
+        return `
+        <div class="q-stream-card">
+            <div style="font-size:0.8rem;color:var(--scu-gold);margin-bottom:10px;">سؤال رقم ${i+1}</div>
+            <h3 style="margin:0 0 20px 0;">${q.question}</h3>
+            <div id="group-${i}">
+                <div class="opt-btn" onclick="handleOptionClick(event, ${i}, '${opt1Val.replace(/'/g, "\\'")}', '${correctVal.replace(/'/g, "\\'")}')">
+                    ${q.opt1} <span></span>
+                </div>
+                <div class="opt-btn" onclick="handleOptionClick(event, ${i}, '${opt2Val.replace(/'/g, "\\'")}', '${correctVal.replace(/'/g, "\\'")}')">
+                    ${q.opt2} <span></span>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+
+    // جعل الزر يظهر دائماً لاعتماد النتيجة في نهاية المذاكرة أو الاختبار
+    document.getElementById('action-footer').classList.remove('hidden');
+    
+    document.getElementById('content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function handleOptionClick(ev, idx, val, correct) {
+    const group = document.getElementById(`group-${idx}`);
+    
+    // منع الضغط المتكرر إذا تم الإجابة على السؤال بالفعل
+    if(group.classList.contains('locked')) return;
+
+    if (MODE === "study") {
+        // --- منطق وضع المذاكرة (تغذية راجعة فورية) ---
+        const buttons = group.querySelectorAll('.opt-btn');
+        buttons.forEach(btn => {
+            const btnText = btn.innerText.trim();
+            // تلوين الإجابة الصحيحة دائماً بالأخضر ليعرفها المستخدم
+            if (btnText === correct) {
+                btn.classList.add('correct');
+            }
+            // إذا اختار المستخدم إجابة خاطئة تلون بالأحمر
+            if (btnText === val && val !== correct) {
+                btn.classList.add('wrong');
+            }
+        });
+        // قفل السؤال حتى لا يتم تغيير الإجابة
+        group.classList.add('locked');
+    } else {
+        // --- منطق وضع الاختبار العادي ---
+        group.querySelectorAll('.opt-btn').forEach(o => o.classList.remove('selected'));
+        ev.currentTarget.classList.add('selected');
+    }
+
+    // تسجيل الإجابة في كلا الحالتين لحساب النتيجة النهائية
+    USER_ANSWERS[idx] = { selected: val, correct: correct };
+    document.getElementById('rem-q').innerText = SHUFFLED_QUESTIONS.length - Object.keys(USER_ANSWERS).length;
+}
+
+function submitFinalExam() {
+    const total = SHUFFLED_QUESTIONS.length;
+    const answeredCount = Object.keys(USER_ANSWERS).length;
+
+    if (answeredCount < total) {
+        const remaining = total - answeredCount;
+        alert(`⚠️ تنبيه: يرجى الإجابة على كافة الأسئلة أولاً.\nمتبقي لك: ${remaining} سؤال.`);
+        for(let i=0; i<total; i++) {
+            if(!USER_ANSWERS[i]) {
+                document.getElementById(`group-${i}`).parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                break;
+            }
+        }
+        return; 
+    }
+
+    let score = 0;
+    let wrongsHTML = "";
+    SHUFFLED_QUESTIONS.forEach((q, i) => {
+        const ans = USER_ANSWERS[i];
+        if(ans && ans.selected.trim() === q.correct.trim()) {
+            score++;
+        } else {
+            wrongsHTML += `
+            <div class="q-stream-card" style="border-right: 4px solid var(--danger); background: rgba(239, 68, 68, 0.05);">
+                <div style="color:var(--danger); font-weight:bold; margin-bottom:10px;">
+                    <i class="fa-solid fa-circle-xmark"></i> مراجعة الخطأ - سؤال رقم ${i+1}
+                </div>
+                <h3 style="margin: 10px 0;">${q.question}</h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <div class="pill" style="border-color: var(--danger); color: #fff; background: var(--danger);">
+                        إجابتك: ${ans ? ans.selected : "لم يتم الإجابة"}
+                    </div>
+                    <div class="pill" style="border-color: var(--success); color: #fff; background: var(--success);">
+                        الإجابة الصحيحة: ${q.correct}
+                    </div>
+                </div>
+            </div>`;
+        }
+    });
+
+    const percent = Math.round((score / total) * 100);
+    showEvaluation(score, total, percent, wrongsHTML);
+    const evalResult = document.getElementById('evaluation-result');
+    evalResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showEvaluation(score, total, percent, wrongsHTML) {
+    const evalArea = document.getElementById('evaluation-result');
+    const contentArea = document.getElementById('content-area');
+    const actionFooter = document.getElementById('action-footer');
+    const statsArea = document.getElementById('stats-area');
+    
+    contentArea.classList.add('hidden');
+    actionFooter.classList.add('hidden');
+    statsArea.classList.add('hidden');
+    evalArea.classList.remove('hidden');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    let color, emoji, message;
+    if (percent >= 90) { color = "#22c55e"; emoji = "🥳 🎉 🏆"; message = "أداء استثنائي! أنت مستعد تماماً"; }
+    else if (percent >= 75) { color = "#00f2ff"; emoji = "👏 ✨"; message = "عمل رائع! استمر في المراجعة"; }
+    else if (percent >= 50) { color = "#d4af37"; emoji = "👍 📖"; message = "نتيجة جيدة، لكن ركز أكثر"; }
+    else { color = "#ef4444"; emoji = "⚠️ ✍️"; message = "تحتاج لإعادة المذاكرة، حاول مرة أخرى"; }
+
+    evalArea.innerHTML = `
+    <div class="eval-panel" style="border-color: ${color}; background: linear-gradient(135deg, #020617, ${color}22); margin-bottom: 40px;">
+        <div style="font-size: 5rem; margin-bottom: 10px;">${emoji}</div>
+        <h2 style="color: ${color}">التقييم النهائي</h2>
+        <div style="font-size: 5rem; font-weight: 900; color: ${color}; text-shadow: 0 0 20px ${color}55;">${percent}%</div>
+        <h3 style="color: #fff; margin: 15px 0;">${message}</h3>
+        <p style="font-size: 1.2rem; opacity: 0.9;">أجبت على <b>${score}</b> من أصل <b>${total}</b> سؤال</p>
+        <button class="btn-main" style="background: ${color}; max-width: 300px;" onclick="location.reload()">إعادة الاختبار <i class="fa-solid fa-rotate-right"></i></button>
+    </div>
+
+    <div style="margin-top: 50px;">
+        ${wrongsHTML !== "" ? `
+            <h2 style="text-align: center; color: var(--danger); margin-bottom: 25px;">
+                <i class="fa-solid fa-magnifying-glass"></i> مراجعة الإجابات الخاطئة
+            </h2>
+            ${wrongsHTML}
+        ` : `
+            <div style="text-align: center; padding: 40px; opacity: 0.5;">
+                <i class="fa-solid fa-check-double fa-3x" style="color: var(--success)"></i>
+                <h3>ممتاز! حصلت على الدرجة النهائية، لا توجد أخطاء.</h3>
+            </div>
+        `}
+    </div>
+    `;
+}
+
+async function loadAdmin() {
+    const p = prompt("ACCESS KEY:");
+    if(p !== "123") return;
+    
+    document.getElementById('content-area').innerHTML = "<h3 style='text-align:center;'>جاري فتح لوحة التحكم وسجل الأجهزة...</h3>";
+    
+    try {
+        // 1. جلب الأسئلة (للتعديل)
+        const resQ = await fetch(API_URL + '?nocache=' + new Date().getTime());
+        ADMIN_DATA = await resQ.json();
+        
+        // 2. جلب سجل الـ IPs
+        const resIP = await fetch(API_URL + '?action=getIPLogs&nocache=' + new Date().getTime());
+        const ipLogs = await resIP.json();
+        
+        renderAdminDashboard(ipLogs.data);
+    } catch(e) { alert("فشل في جلب البيانات"); }
+}
+
+/**
+ * 1. الدالة الرئيسية لبناء لوحة التحكم المركزية (نظام التبويبات)
+ */
+function renderAdminDashboard(logs) {
+    // تأمين البيانات وتخزين السجل للفلترة
+    window.allLogs = logs || [];
+    
+    const adminHtml = `
+    <style>
+        /* نظام التبويبات */
+        .admin-tabs-nav { display: flex; background: rgba(0,0,0,0.3); border-radius: 15px; padding: 5px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05); }
+        .admin-tab-btn { flex: 1; padding: 12px; border: none; background: transparent; color: #888; cursor: pointer; transition: 0.4s; font-weight: bold; font-size: 0.9rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .admin-tab-btn.active { background: var(--scu-gold); color: #000; box-shadow: 0 4px 15px rgba(212,175,55,0.3); }
+        
+        .tab-panel { display: none; animation: slideUp 0.4s ease-out; }
+        .tab-panel.active { display: block; }
+        
+        /* شريط التمرير الذهبي */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: var(--scu-gold); border-radius: 10px; }
+        
+        /* تأثيرات البطاقات */
+        .selected-card { border: 1px solid var(--danger) !important; background: rgba(239, 68, 68, 0.1) !important; transform: scale(0.98); }
+        
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <div class="admin-box" style="max-width: 850px; margin: 0 auto; background: var(--glass); border: 2px solid var(--scu-gold); border-radius: 25px; padding: clamp(15px, 5vw, 30px); box-shadow: 0 25px 50px rgba(0,0,0,0.6);">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(212,175,55,0.2);">
+             <button class="btn-main" onclick="location.reload()" style="margin:0; width: auto; padding: 8px 18px; background: var(--danger); font-size: 0.85rem; border-radius: 10px;">
+                <i class="fa-solid fa-power-off"></i> خروج
+            </button>
+            <h2 style="margin:0; color:var(--scu-gold); font-size: 1.4rem; font-weight: 900;">
+                <i class="fa-solid fa-shield-halved"></i> الإدارة المركزية
+            </h2>
+        </div>
+
+        <div class="admin-tabs-nav">
+            <button class="admin-tab-btn active" onclick="switchAdminTab(event, 'panel-logs')">
+                <i class="fa-solid fa-tower-broadcast"></i> المراقبة الحية
+            </button>
+            <button class="admin-tab-btn" onclick="switchAdminTab(event, 'panel-questions')">
+                <i class="fa-solid fa-database"></i> إدارة الأسئلة
+            </button>
+        </div>
+
+        <div id="panel-logs" class="tab-panel active">
+            <div style="background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 20px; border: 1px solid rgba(0, 242, 255, 0.2);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="filter-ip" placeholder="بحث بالعنوان IP..." onkeyup="filterLogs()" style="margin:0; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1);">
+                    <input type="text" id="filter-sub" placeholder="بحث بالمادة..." onkeyup="filterLogs()" style="margin:0; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1);">
+                </div>
+                <div class="custom-scroll" style="max-height: 400px; overflow: auto; border-radius: 12px;">
+                    <table style="width: 100%; text-align: right; border-collapse: collapse; min-width: 500px;">
+                        <thead style="position: sticky; top: 0; background: #0f172a; z-index: 10;">
+                            <tr style="color: var(--scu-gold); border-bottom: 2px solid var(--scu-gold); font-size: 0.85rem;">
+                                <th style="padding: 15px;">التوقيت</th>
+                                <th>الـ IP</th>
+                                <th>المادة</th>
+                                <th style="text-align: center;">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            ${generateLogRows(window.allLogs)}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-questions" class="tab-panel">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <button class="btn-main" style="background:var(--success); color:#000; margin:0; font-weight:900;" onclick="resetForm(); scrollToForm();">
+                    <i class="fa-solid fa-plus-circle"></i> إضافة سؤال
+                </button>
+                <button class="btn-main" style="background:var(--danger); color:#fff; margin:0; font-weight:900;" onclick="deleteSelected()">
+                    <i class="fa-solid fa-trash-can"></i> حذف المختار
+                </button>
+            </div>
+
+            <div id="admin-questions-list" class="custom-scroll" style="height: 350px; overflow-y: auto; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 20px; border: 1px inset rgba(212,175,55,0.1); margin-bottom:25px;">
+                ${generateQuestionsHtml()}
+            </div>
+
+            <div id="edit-form" style="background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(10, 15, 29, 1)); padding: 25px; border-radius: 22px; border: 1px solid var(--scu-gold); position: relative;">
+                <h4 id="form-title" style="margin:0 0 20px 0; color:var(--scu-gold); text-align:center; border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom:10px;">إدخال / تعديل البيانات</h4>
+                
+                <textarea id="adm-q" rows="2" style="width:100%; background:rgba(0,0,0,0.5); color:#fff; border:1px solid #444; border-radius:12px; padding:15px; margin-bottom:15px; font-family:inherit;" placeholder="اكتب نص السؤال هنا..."></textarea>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom: 12px;">
+                    <input id="adm-o1" style="margin:0; background:rgba(0,0,0,0.3);" placeholder="الخيار الأول">
+                    <input id="adm-o2" style="margin:0; background:rgba(0,0,0,0.3);" placeholder="الخيار الثاني">
+                </div>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom: 20px;">
+                    <input id="adm-c" style="margin:0; border-color: var(--success); background:rgba(0,0,0,0.3);" placeholder="الإجابة الصحيحة">
+                    <input id="adm-sub" style="margin:0; border-color: var(--neon-cyan); background:rgba(0,0,0,0.3);" placeholder="اسم المادة">
+                </div>
+                
+                <button class="btn-main" onclick="saveToCloud()" style="margin:0; width:100%; background: linear-gradient(90deg, var(--scu-gold), #b8860b); color: #000; font-weight:900; height: 50px;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> تحديث السحابة فوراً
+                </button>
+            </div>
+        </div>
+    </div>`;
+
+    document.getElementById('content-area').innerHTML = adminHtml;
+    document.getElementById('content-area').scrollIntoView({ behavior: 'smooth' });
+}
+
+/**
+ * 2. دالة التبديل بين التبويبات
+ */
+function switchAdminTab(event, panelId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+    
+    document.getElementById(panelId).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+/**
+ * 3. توليد صفوف سجل الأجهزة
+ */
+function generateLogRows(data) {
+    if (!data || data.length === 0) return '<tr><td colspan="4" style="text-align:center; padding:30px; color:#666;">لا توجد سجلات حالياً</td></tr>';
+    return data.map(log => `
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.3s;">
+            <td style="padding: 12px; color: #aaa; font-size: 0.8rem;">${new Date(log.time).toLocaleTimeString('ar-EG')}</td>
+            <td style="direction: ltr; text-align: left; color: var(--neon-cyan); font-family: monospace;">${log.ip}</td>
+            <td style="color: #eee;">${log.subject || 'عام'}</td>
+            <td style="text-align: center;">
+                <span style="color:${log.type === 'New' ? 'var(--success)' : 'var(--scu-gold)'}; border: 1px solid; padding: 2px 8px; border-radius: 5px; font-size: 0.7rem;">
+                    ${log.type === 'New' ? 'جديد' : 'متكرر'}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+}
+
+/**
+ * 4. توليد قائمة الأسئلة
+ */
+function generateQuestionsHtml() {
+    if (typeof ADMIN_DATA === 'undefined' || ADMIN_DATA.length === 0) 
+        return '<p style="text-align:center; padding:50px; color:#666;">قائمة الأسئلة فارغة</p>';
+    
+    return ADMIN_DATA.map((q, i) => `
+        <div class="q-stream-card admin-card" data-index="${i}" onclick="this.classList.toggle('selected-card')" 
+             style="padding:15px; margin-bottom:12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; border-radius:15px; background: rgba(255,255,255,0.02); transition: 0.3s;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:0.7rem; background:rgba(212,175,55,0.1); color:var(--scu-gold); padding:4px 10px; border-radius:8px; border:1px solid rgba(212,175,55,0.2);">
+                    <i class="fa-solid fa-tag"></i> ${q.subject}
+                </span>
+                <button onclick="handleEditAction(${i}, event)" 
+                        style="background:var(--scu-gold); color:#000; border:none; border-radius:8px; padding:5px 15px; cursor:pointer; font-weight:bold; font-size:0.75rem;">تعديل</button>
+            </div>
+            <p style="margin:0; font-size:0.95rem; line-height:1.6; color:#eee; text-align:right;">${q.question}</p>
+        </div>
+    `).join('');
+}
+
+/**
+ * 5. معالجة زر التعديل والتمرير
+ */
+function handleEditAction(index, event) {
+    if(event) event.stopPropagation();
+    editQuestion(index);
+    scrollToForm();
+}
+
+function scrollToForm() {
+    document.getElementById('edit-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('edit-form').style.boxShadow = "0 0 30px var(--scu-gold)";
+    setTimeout(() => { document.getElementById('edit-form').style.boxShadow = "none"; }, 1500);
+}
+
+// دالة فلترة السجلات حياً
+function filterLogs() {
+    const ipVal = document.getElementById('filter-ip').value.toLowerCase();
+    const subVal = document.getElementById('filter-sub').value.toLowerCase();
+    
+    const filtered = window.allLogs.filter(log => {
+        return log.ip.toLowerCase().includes(ipVal) && 
+               log.subject.toLowerCase().includes(subVal);
+    });
+    
+    document.getElementById('logs-body').innerHTML = generateLogRows(filtered);
+}
+
+function filterLogs() {
+    const ipVal = document.getElementById('filter-ip').value.toLowerCase();
+    const subVal = document.getElementById('filter-sub').value.toLowerCase();
+    const filtered = window.allLogs.filter(l => l.ip.toLowerCase().includes(ipVal) && l.subject.toLowerCase().includes(subVal));
+    document.getElementById('logs-body').innerHTML = generateLogRows(filtered);
+}
+
+/**
+ * دالة التعديل: تقوم بملء الحقول وتغيير حالة النموذج
+ */
+function editQuestion(index) {
+    const q = ADMIN_DATA[index];
+    document.getElementById('edit-index').value = index;
+    document.getElementById('adm-q').value = q.question;
+    document.getElementById('adm-o1').value = q.options[0];
+    document.getElementById('adm-o2').value = q.options[1];
+    document.getElementById('adm-c').value = q.answer;
+    document.getElementById('adm-sub').value = q.subject;
+    
+    document.getElementById('form-title').innerText = "تعديل السؤال الحالي";
+    document.getElementById('form-title').style.color = "var(--neon-cyan)";
+}
+
+/**
+ * دالة تصفير النموذج: تجعل النموذج جاهزاً لإضافة سؤال جديد
+ */
+function resetForm() {
+    document.getElementById('edit-index').value = "-1";
+    document.getElementById('adm-q').value = "";
+    document.getElementById('adm-o1').value = "";
+    document.getElementById('adm-o2').value = "";
+    document.getElementById('adm-c').value = "";
+    document.getElementById('adm-sub').value = "";
+    
+    document.getElementById('form-title').innerText = "إضافة سؤال جديد";
+    document.getElementById('form-title').style.color = "var(--scu-gold)";
+}
+
+/**
+ * دالة المعالجة النهائية: تقرر هل ستقوم بالإكتفاء بالإرسال أم التحديث
+ */
+function processSave() {
+    const idx = parseInt(document.getElementById('edit-index').value);
+    const newData = {
+        question: document.getElementById('adm-q').value,
+        options: [document.getElementById('adm-o1').value, document.getElementById('adm-o2').value],
+        answer: document.getElementById('adm-c').value,
+        subject: document.getElementById('adm-sub').value
+    };
+
+    if(!newData.question || !newData.answer) {
+        alert("يرجى ملء نص السؤال والإجابة على الأقل!");
+        return;
+    }
+
+    if (idx === -1) {
+        // حالة إضافة جديد
+        ADMIN_DATA.push(newData);
+    } else {
+        // حالة تعديل موجود
+        ADMIN_DATA[idx] = newData;
+    }
+
+    // استدعاء دالة الـ Cloud الأصلية لديك
+    if(typeof saveToCloud === 'function') {
+        saveToCloud(); 
+    } else {
+        console.error("دالة saveToCloud غير معرفة!");
+    }
+}
+
+async function saveToCloud() {
+    const q = document.getElementById('adm-q').value;
+    const sub = document.getElementById('adm-sub').value;
+    if(!q || !sub) return alert("يرجى ملء نص السؤال واسم المادة على الأقل");
+
+    const payload = {
+        action: EDIT_INDEX === null ? "add" : "update",
+        index: EDIT_INDEX,
+        question: q,
+        opt1: document.getElementById('adm-o1').value,
+        opt2: document.getElementById('adm-o2').value,
+        correct: document.getElementById('adm-c').value,
+        subject: sub
+    };
+
+    toggleSync("sync");
+    try {
+        await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        alert("تم الحفظ في السحابة بنجاح ✅");
+        location.reload();
+    } catch(e) { alert("خطأ في الاتصال"); toggleSync("error"); }
+}
+
+async function deleteSelected() {
+    // 1. جمع الفهارس المختارة
+    const selected = document.querySelectorAll('.selected-card');
+    const indices = Array.from(selected)
+                         .map(c => parseInt(c.dataset.index))
+                         .sort((a,b) => b - a);
+    
+    // 2. التحقق قبل الحذف
+    if(indices.length === 0) {
+        return alert("يرجى تحديد الأسئلة المراد حذفها أولاً بالضغط عليها (سيتحول إطارها للأحمر)");
+    }
+    
+    if(!confirm(`هل أنت متأكد من حذف ${indices.length} سؤال نهائياً من السحابة؟`)) return;
+
+    toggleSync("sync"); // تشغيل علامة المزامنة
+
+    try {
+        // 3. إرسال الطلب للسحابة مع إضافة Headers
+        const response = await fetch(API_URL, { 
+            method: "POST", 
+            mode: "no-cors", // أضف هذا إذا واجهت مشاكل في الـ CORS مع جوجل
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "bulkDelete", indices: indices }) 
+        });
+
+        // 4. تحديث المصفوفة محلياً لكي لا يحتاج المستخدم لانتظار التحميل
+        indices.forEach(idx => {
+            ADMIN_DATA.splice(idx, 1);
+        });
+
+        alert("تم الحذف بنجاح من قاعدة البيانات");
+        
+        // 5. إعادة بناء لوحة التحكم فوراً بالبيانات الجديدة
+        renderAdminDashboard(window.allLogs); 
+        
+    } catch(e) { 
+        console.error("Delete Error:", e);
+        alert("عذراً، حدث خطأ أثناء الاتصال بالسحابة"); 
+        toggleSync("error"); 
+    }
+}
+</script>
+
+<footer style="text-align: center; padding: 20px; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(15, 23, 42, 0.5); color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+    &copy; 2026 <span style="color: var(--scu-gold); font-weight: bold;">OSAMA SINGER</span>. All Rights Reserved.
+</footer>
+
+</body>
+</html>
