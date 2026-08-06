@@ -264,7 +264,130 @@ table td {
     .btn-main { background: var(--scu-gold); color: #000; border: none; padding: 18px 30px; border-radius: 12px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s; }
     .btn-main:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(212,175,55,0.3); }
     .hidden { display: none !important; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   Professional Exam Card
+=========================== */
+
+.q-stream-card{
+    background:#fff !important;
+    color:#111 !important;
+    border:1px solid #d8d8d8 !important;
+    border-right:6px solid #111 !important;
+    border-radius:18px !important;
+    padding:28px !important;
+    margin-bottom:22px !important;
+    box-shadow:0 8px 25px rgba(0,0,0,.08) !important;
+    transition:.25s;
+}
+
+.q-stream-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 35px rgba(0,0,0,.12) !important;
+}
+
+.q-stream-card h3{
+    color:#111 !important;
+    line-height:1.9;
+    font-size:1.18rem;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.q-stream-card>div:first-child{
+    display:inline-block;
+    background:#f3f3f3;
+    color:#444 !important;
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:.82rem;
+    font-weight:bold;
+    margin-bottom:18px;
+    border:1px solid #ddd;
+}
+
+/* ===========================
+   الخيارات
+=========================== */
+
+.opt-btn{
+    background:#fff !important;
+    border:2px solid #d7d7d7 !important;
+    border-radius:14px !important;
+    padding:18px 20px !important;
+    margin-top:14px !important;
+    color:#111 !important;
+    font-weight:600;
+    transition:.25s;
+}
+
+.opt-btn:hover{
+    background:#f7f7f7 !important;
+    border-color:#111 !important;
+    transform:translateX(-4px);
+}
+
+/* عند الاختيار */
+
+.opt-btn.selected{
+    background:#111 !important;
+    color:#fff !important;
+    border-color:#111 !important;
+}
+
+/* ===========================
+   الإجابة الصحيحة
+=========================== */
+
+.opt-btn.correct{
+    background:#eef9f1 !important;
+    color:#155724 !important;
+    border:2px solid #2e7d32 !important;
+    position:relative;
+    font-weight:700;
+}
+
+.opt-btn.correct::after{
+    content:"✓ صحيحة";
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#2e7d32;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:.75rem;
+}
+
+/* ===========================
+   الإجابة الخاطئة
+=========================== */
+
+.opt-btn.wrong{
+    background:#fff5f5 !important;
+    color:#b71c1c !important;
+    border:2px solid #d32f2f !important;
+    position:relative;
+    font-weight:700;
+}
+
+.opt-btn.wrong::after{
+    content:"✕ خطأ";
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#d32f2f;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:.75rem;
+}
 </style>
 </head>
 <body>
@@ -989,3 +1112,4 @@ async function deleteSelected() {
 
 </body>
 </html>
+
