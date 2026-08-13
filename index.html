@@ -388,6 +388,18 @@ table td {
     border-radius:20px;
     font-size:.75rem;
 }
+        /* ================================
+   🎆 PROFESSIONAL CELEBRATION
+================================ */
+
+#celebration-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999999;
+}
 </style>
 </head>
 <body>
@@ -728,6 +740,9 @@ function showEvaluation(score, total, percent, wrongsHTML, subjectName) {
 
     let color, emoji, message;
     if (percent >= 90) { color = "#22c55e"; emoji = "🥳 🎉 🏆"; message = "أداء استثنائي! أنت مستعد تماماً"; }
+        if (percent >= 90) {
+    startCelebration();
+}
     else if (percent >= 75) { color = "#00f2ff"; emoji = "👏 ✨"; message = "عمل رائع! استمر في المراجعة"; }
     else if (percent >= 50) { color = "#d4af37"; emoji = "👍 📖"; message = "نتيجة جيدة، لكن ركز أكثر"; }
     else { color = "#ef4444"; emoji = "⚠️ ✍️"; message = "تحتاج لإعادة المذاكرة، حاول مرة أخرى"; }
@@ -1181,6 +1196,269 @@ async function deleteSelected() {
         alert("عذراً، حدث خطأ أثناء الاتصال بالسحابة"); 
         toggleSync("error"); 
     }
+}
+    function playExplosionSound() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        const duration = 0.35;
+        const bufferSize = audioCtx.sampleRate * duration;
+
+        const buffer = audioCtx.createBuffer(
+            1,
+            bufferSize,
+            audioCtx.sampleRate
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+            const decay = 1 - i / bufferSize;
+            data[i] = (Math.random() * 2 - 1) * decay;
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 1800;
+
+        const gain = audioCtx.createGain();
+
+        gain.gain.setValueAtTime(
+            0.8,
+            audioCtx.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.01,
+            audioCtx.currentTime + duration
+        );
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        source.start();
+        source.stop(audioCtx.currentTime + duration);
+
+    } catch (e) {
+        console.log("Audio unavailable");
+    }
+}
+    function startCelebration() {
+
+    // منع تشغيل أكثر من احتفال
+    const oldCanvas = document.getElementById("celebration-canvas");
+    if (oldCanvas) oldCanvas.remove();
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "celebration-canvas";
+
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const rockets = [];
+    const particles = [];
+    const confetti = [];
+
+    const colors = [
+        "#ff1744",
+        "#00e5ff",
+        "#ffd600",
+        "#76ff03",
+        "#ff4081",
+        "#7c4dff",
+        "#ffffff"
+    ];
+
+    // 🚀 إنشاء صاروخ
+    function createRocket() {
+
+        rockets.push({
+            x: Math.random() * width,
+            y: height + 20,
+            targetY: height * (0.18 + Math.random() * 0.35),
+            speed: 10 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+
+    // 💥 انفجار
+  function explode(x, y, color) {
+
+    // 💥 تشغيل صوت الفرقعة
+    playExplosionSound();
+
+    const amount = 90 + Math.random() * 70;
+
+    for (let i = 0; i < amount; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 7 + 2;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.018,
+            size: Math.random() * 3 + 1,
+            color: color
+        });
+    }
+}
+
+    // 🎊 Confetti
+    function createConfetti() {
+
+        for (let i = 0; i < 120; i++) {
+
+            confetti.push({
+                x: Math.random() * width,
+                y: -20,
+                size: Math.random() * 8 + 4,
+                speed: Math.random() * 4 + 2,
+                rotation: Math.random() * 360,
+                rotationSpeed: Math.random() * 8 - 4,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+    }
+
+    // إطلاق أول مجموعة
+    for (let i = 0; i < 5; i++) {
+        setTimeout(createRocket, i * 350);
+    }
+
+    createConfetti();
+
+    function animate() {
+
+        ctx.clearRect(0, 0, width, height);
+
+        // 🚀 الصواريخ
+        rockets.forEach((rocket, index) => {
+
+            rocket.y -= rocket.speed;
+
+            ctx.beginPath();
+            ctx.arc(
+                rocket.x,
+                rocket.y,
+                3,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = rocket.color;
+            ctx.fill();
+
+            // ذيل الصاروخ
+            ctx.beginPath();
+            ctx.moveTo(rocket.x, rocket.y + 8);
+            ctx.lineTo(rocket.x, rocket.y + 25);
+
+            ctx.strokeStyle = rocket.color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // الوصول لنقطة الانفجار
+            if (rocket.y <= rocket.targetY) {
+
+                explode(
+                    rocket.x,
+                    rocket.y,
+                    rocket.color
+                );
+
+                rockets.splice(index, 1);
+            }
+        });
+
+        // 💥 الشرارات
+        particles.forEach((p, index) => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vy += 0.08;
+            p.vx *= 0.98;
+
+            p.life -= p.decay;
+
+            ctx.globalAlpha = Math.max(p.life, 0);
+
+            ctx.beginPath();
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = p.color;
+            ctx.fill();
+
+            if (p.life <= 0) {
+                particles.splice(index, 1);
+            }
+        });
+
+        // 🎊 Confetti
+        confetti.forEach((c, index) => {
+
+            c.y += c.speed;
+            c.rotation += c.rotationSpeed;
+
+            ctx.save();
+
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rotation * Math.PI / 180);
+
+            ctx.fillStyle = c.color;
+
+            ctx.fillRect(
+                -c.size / 2,
+                -c.size / 2,
+                c.size,
+                c.size * 1.8
+            );
+
+            ctx.restore();
+
+            if (c.y > height + 30) {
+                confetti.splice(index, 1);
+            }
+        });
+
+        ctx.globalAlpha = 1;
+
+        if (
+            rockets.length > 0 ||
+            particles.length > 0 ||
+            confetti.length > 0
+        ) {
+            requestAnimationFrame(animate);
+        } else {
+            canvas.remove();
+        }
+    }
+
+    animate();
 }
 </script>
 
