@@ -1250,7 +1250,6 @@ async function deleteSelected() {
 }
     function startCelebration() {
 
-    // منع تشغيل أكثر من احتفال
     const oldCanvas = document.getElementById("celebration-canvas");
     if (oldCanvas) oldCanvas.remove();
 
@@ -1264,86 +1263,85 @@ async function deleteSelected() {
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
 
-    window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    });
-
     const rockets = [];
     const particles = [];
     const confetti = [];
 
     const colors = [
-        "#ff1744",
-        "#00e5ff",
-        "#ffd600",
-        "#76ff03",
-        "#ff4081",
-        "#7c4dff",
+        "#d4af37",
+        "#00f2ff",
+        "#22c55e",
         "#ffffff"
     ];
 
-    // 🚀 إنشاء صاروخ
     function createRocket() {
 
         rockets.push({
             x: Math.random() * width,
             y: height + 20,
-            targetY: height * (0.18 + Math.random() * 0.35),
-            speed: 10 + Math.random() * 4,
+            targetY: height * (0.15 + Math.random() * 0.40),
+            speed: 9 + Math.random() * 3,
             color: colors[Math.floor(Math.random() * colors.length)]
         });
     }
 
-    // 💥 انفجار
-  function explode(x, y, color) {
+    function explode(x, y, color) {
 
-    // 💥 تشغيل صوت الفرقعة
-    playExplosionSound();
+        // 💥 صوت الفرقعة
+        playExplosionSound();
 
-    const amount = 90 + Math.random() * 70;
+        const amount = 80 + Math.random() * 60;
 
-    for (let i = 0; i < amount; i++) {
+        for (let i = 0; i < amount; i++) {
 
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 7 + 2;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 6 + 2;
 
-        particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 1,
-            decay: 0.012 + Math.random() * 0.018,
-            size: Math.random() * 3 + 1,
-            color: color
-        });
-    }
-}
-
-    // 🎊 Confetti
-    function createConfetti() {
-
-        for (let i = 0; i < 120; i++) {
-
-            confetti.push({
-                x: Math.random() * width,
-                y: -20,
-                size: Math.random() * 8 + 4,
-                speed: Math.random() * 4 + 2,
-                rotation: Math.random() * 360,
-                rotationSpeed: Math.random() * 8 - 4,
-                color: colors[Math.floor(Math.random() * colors.length)]
+            particles.push({
+                x: x,
+                y: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life: 1,
+                decay: 0.012 + Math.random() * 0.015,
+                size: Math.random() * 3 + 1,
+                color: color
             });
         }
     }
 
-    // إطلاق أول مجموعة
-    for (let i = 0; i < 5; i++) {
-        setTimeout(createRocket, i * 350);
+    // 🎊 كمية بسيطة وراقية من الـ Confetti
+    for (let i = 0; i < 70; i++) {
+
+        confetti.push({
+            x: Math.random() * width,
+            y: -Math.random() * height,
+            size: Math.random() * 6 + 3,
+            speed: Math.random() * 2 + 1,
+            rotation: Math.random() * 360,
+            rotationSpeed: Math.random() * 5 - 2.5,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
     }
 
-    createConfetti();
+    // ==========================================
+    // 🚀 إطلاق الصواريخ لمدة 5 ثواني
+    // ==========================================
+
+    const celebrationStart = Date.now();
+
+    const rocketTimer = setInterval(() => {
+
+        if (Date.now() - celebrationStart >= 5000) {
+
+            clearInterval(rocketTimer);
+            return;
+        }
+
+        createRocket();
+
+    }, 650);
+
 
     function animate() {
 
@@ -1355,6 +1353,7 @@ async function deleteSelected() {
             rocket.y -= rocket.speed;
 
             ctx.beginPath();
+
             ctx.arc(
                 rocket.x,
                 rocket.y,
@@ -1368,14 +1367,24 @@ async function deleteSelected() {
 
             // ذيل الصاروخ
             ctx.beginPath();
-            ctx.moveTo(rocket.x, rocket.y + 8);
-            ctx.lineTo(rocket.x, rocket.y + 25);
+
+            ctx.moveTo(
+                rocket.x,
+                rocket.y + 5
+            );
+
+            ctx.lineTo(
+                rocket.x,
+                rocket.y + 22
+            );
 
             ctx.strokeStyle = rocket.color;
             ctx.lineWidth = 2;
+
             ctx.stroke();
 
-            // الوصول لنقطة الانفجار
+
+            // 💥 الوصول لنقطة الانفجار
             if (rocket.y <= rocket.targetY) {
 
                 explode(
@@ -1388,20 +1397,23 @@ async function deleteSelected() {
             }
         });
 
-        // 💥 الشرارات
+
+        // ✨ الشرارات
         particles.forEach((p, index) => {
 
             p.x += p.vx;
             p.y += p.vy;
 
-            p.vy += 0.08;
+            p.vy += 0.06;
             p.vx *= 0.98;
 
             p.life -= p.decay;
 
-            ctx.globalAlpha = Math.max(p.life, 0);
+            ctx.globalAlpha =
+                Math.max(p.life, 0);
 
             ctx.beginPath();
+
             ctx.arc(
                 p.x,
                 p.y,
@@ -1418,6 +1430,7 @@ async function deleteSelected() {
             }
         });
 
+
         // 🎊 Confetti
         confetti.forEach((c, index) => {
 
@@ -1427,7 +1440,10 @@ async function deleteSelected() {
             ctx.save();
 
             ctx.translate(c.x, c.y);
-            ctx.rotate(c.rotation * Math.PI / 180);
+
+            ctx.rotate(
+                c.rotation * Math.PI / 180
+            );
 
             ctx.fillStyle = c.color;
 
@@ -1435,7 +1451,7 @@ async function deleteSelected() {
                 -c.size / 2,
                 -c.size / 2,
                 c.size,
-                c.size * 1.8
+                c.size * 1.5
             );
 
             ctx.restore();
@@ -1445,15 +1461,22 @@ async function deleteSelected() {
             }
         });
 
+
         ctx.globalAlpha = 1;
 
+
+        // استمرار الرسم لمدة الاحتفال
         if (
+            Date.now() - celebrationStart < 5000 ||
             rockets.length > 0 ||
             particles.length > 0 ||
             confetti.length > 0
         ) {
+
             requestAnimationFrame(animate);
+
         } else {
+
             canvas.remove();
         }
     }
