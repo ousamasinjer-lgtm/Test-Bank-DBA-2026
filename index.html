@@ -726,129 +726,294 @@ function submitFinalExam() {
 }
 
 function showEvaluation(score, total, percent, wrongsHTML, subjectName) {
+
     const evalArea = document.getElementById('evaluation-result');
     const contentArea = document.getElementById('content-area');
     const actionFooter = document.getElementById('action-footer');
     const statsArea = document.getElementById('stats-area');
-    
+
     contentArea.classList.add('hidden');
     actionFooter.classList.add('hidden');
     statsArea.classList.add('hidden');
     evalArea.classList.remove('hidden');
-    
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+
+    // ==========================================
+    // تحديد شكل التقييم
+    // ==========================================
 
     let color, emoji, message;
-    if (percent >= 90) { color = "#22c55e"; emoji = "🥳 🎉 🏆"; message = "أداء استثنائي! أنت مستعد تماماً"; }
-        if (percent >= 90) {
-    startCelebration();
-}
-    else if (percent >= 75) { color = "#00f2ff"; emoji = "👏 ✨"; message = "عمل رائع! استمر في المراجعة"; }
-    else if (percent >= 50) { color = "#d4af37"; emoji = "👍 📖"; message = "نتيجة جيدة، لكن ركز أكثر"; }
-    else { color = "#ef4444"; emoji = "⚠️ ✍️"; message = "تحتاج لإعادة المذاكرة، حاول مرة أخرى"; }
+
+    if (percent >= 90) {
+
+        color = "#22c55e";
+        emoji = "🥳 🎉 🏆";
+        message = "أداء استثنائي! أنت مستعد تماماً";
+
+    } else if (percent >= 75) {
+
+        color = "#00f2ff";
+        emoji = "👏 ✨";
+        message = "عمل رائع! استمر في المراجعة";
+
+    } else if (percent >= 50) {
+
+        color = "#d4af37";
+        emoji = "👍 📖";
+        message = "نتيجة جيدة، لكن ركز أكثر";
+
+    } else {
+
+        color = "#ef4444";
+        emoji = "⚠️ ✍️";
+        message = "تحتاج لإعادة المذاكرة، حاول مرة أخرى";
+    }
+
+
+    // ==========================================
+    // بناء نتيجة الامتحان
+    // ==========================================
 
     evalArea.innerHTML = `
-    <div class="eval-panel" style="
-        border-color: ${color};
-        background: linear-gradient(135deg, #020617, ${color}22);
-        margin-bottom: 40px;
-    ">
-        
-        <div style="
-            font-size: 5rem;
-            margin-bottom: 10px;
-        ">${emoji}</div>
 
+    <div 
+        class="eval-panel"
+        id="celebration-box"
+        style="
+            border-color: ${color};
+            background: linear-gradient(
+                135deg,
+                #020617,
+                ${color}22
+            );
+            margin-bottom: 40px;
+            cursor: ${percent >= 90 ? 'pointer' : 'default'};
+            position: relative;
+        "
+        title="${percent >= 90 ? 'اضغط لإعادة الاحتفال' : ''}"
+    >
+
+        <!-- الإيموجي -->
+        <div style="
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        ">
+            ${emoji}
+        </div>
+
+
+        <!-- العنوان -->
         <h2 style="
             color: ${color};
-            margin: 10px 0;
-        ">التقييم النهائي</h2>
+            margin: 10px 0 18px;
+            font-size: 1.8rem;
+        ">
+            التقييم النهائي
+        </h2>
+
 
         <!-- اسم المادة -->
         <div style="
-            margin: 8px 0 20px;
-            color: #fff;
-            font-size: 1.2rem;
-            font-weight: 600;
+            display: inline-block;
+            margin: 5px 0 25px;
+            padding: 9px 22px;
+            border: 1px solid ${color};
+            border-radius: 30px;
+            background: ${color}15;
+            color: ${color};
+            font-size: 1rem;
+            font-weight: 900;
         ">
-            <i class="fa-solid fa-book-open" style="color: ${color};"></i>
-            المادة: ${subjectName}
+
+            <i class="fa-solid fa-book-open"></i>
+
+            المادة:
+            ${subjectName}
+
         </div>
+
 
         <!-- النسبة -->
         <div style="
-            font-size: 5rem;
+            font-size: 4.5rem;
             font-weight: 900;
             color: ${color};
             text-shadow: 0 0 20px ${color}55;
-        ">${percent}%</div>
+            line-height: 1;
+            margin: 10px 0 20px;
+        ">
+            ${percent}%
+        </div>
+
 
         <!-- الرسالة -->
         <h3 style="
             color: #fff;
             margin: 15px 0;
-        ">${message}</h3>
+            font-size: 1.15rem;
+        ">
+            ${message}
+        </h3>
+
 
         <!-- عدد الإجابات -->
         <p style="
-            font-size: 1.2rem;
+            font-size: 1rem;
             opacity: 0.9;
-            margin: 10px 0 20px;
+            margin: 15px 0 25px;
         ">
-            أجبت على <b>${score}</b> من أصل <b>${total}</b> سؤال
+
+            أجبت على
+            <b>${score}</b>
+            من أصل
+            <b>${total}</b>
+            سؤال
+
         </p>
 
-        <!-- إعادة الاختبار -->
+
+        <!-- زر إعادة الاختبار -->
         <button 
-            class="btn-main" 
+            class="btn-main"
             style="
                 background: ${color};
                 max-width: 300px;
-            " 
+                font-size: 0.95rem;
+            "
             onclick="location.reload()"
         >
-            إعادة الاختبار 
+
+            إعادة الاختبار
+
             <i class="fa-solid fa-rotate-right"></i>
+
         </button>
+
+
+        ${
+            percent >= 90
+            ?
+            `
+            <div style="
+                margin-top: 18px;
+                font-size: 0.75rem;
+                opacity: 0.45;
+            ">
+                <i class="fa-solid fa-hand-pointer"></i>
+                اضغط على بطاقة النتيجة لإعادة الاحتفال
+            </div>
+            `
+            :
+            ''
+        }
 
     </div>
 
-    <!-- مراجعة الأخطاء -->
-    <div style="margin-top: 50px;">
-        
-        ${wrongsHTML !== "" ? `
-            
+
+    <!-- ======================================
+         مراجعة الأخطاء
+    ======================================= -->
+
+    <div style="
+        margin-top: 50px;
+    ">
+
+        ${
+            wrongsHTML !== ""
+            ?
+
+            `
             <h2 style="
                 text-align: center;
                 color: var(--danger);
                 margin-bottom: 25px;
+                font-size: 1.35rem;
             ">
+
                 <i class="fa-solid fa-magnifying-glass"></i>
+
                 مراجعة الإجابات الخاطئة
+
             </h2>
 
             ${wrongsHTML}
+            `
 
-        ` : `
+            :
 
+            `
             <div style="
                 text-align: center;
                 padding: 40px;
                 opacity: 0.5;
             ">
+
                 <i 
-                    class="fa-solid fa-check-double fa-3x" 
+                    class="fa-solid fa-check-double fa-3x"
                     style="color: var(--success)"
                 ></i>
 
-                <h3>
-                    ممتاز! حصلت على الدرجة النهائية، لا توجد أخطاء.
+                <h3 style="
+                    font-size: 1.1rem;
+                    margin-top: 15px;
+                ">
+                    ممتاز! حصلت على الدرجة النهائية،
+                    لا توجد أخطاء.
                 </h3>
-            </div>
 
-        `}
+            </div>
+            `
+        }
+
     </div>
-`;
+
+    `;
+
+
+    // ==========================================
+    // 🎆 تشغيل الاحتفال عند 90% فأعلى
+    // ==========================================
+
+    if (percent >= 90) {
+
+        // تشغيل الاحتفال أول مرة
+        startCelebration();
+
+
+        // الحصول على بطاقة النتيجة
+        const celebrationBox =
+            document.getElementById('celebration-box');
+
+
+        if (celebrationBox) {
+
+            celebrationBox.addEventListener(
+                'click',
+                function(e) {
+
+                    // إذا ضغط على زر إعادة الاختبار
+                    // لا نشغل الاحتفال
+                    if (e.target.closest('button')) {
+                        return;
+                    }
+
+
+                    // 💥 إعادة الاحتفال
+                    startCelebration();
+
+                }
+            );
+
+        }
+
+    }
+
 }
 
 async function loadAdmin() {
