@@ -708,12 +708,12 @@ function submitFinalExam() {
     });
 
     const percent = Math.round((score / total) * 100);
-    showEvaluation(score, total, percent, wrongsHTML);
+    showEvaluation(score, total, percent, wrongsHTML, document.getElementById('active-sub-name').innerText);
     const evalResult = document.getElementById('evaluation-result');
     evalResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function showEvaluation(score, total, percent, wrongsHTML) {
+function showEvaluation(score, total, percent, wrongsHTML, subjectName) {
     const evalArea = document.getElementById('evaluation-result');
     const contentArea = document.getElementById('content-area');
     const actionFooter = document.getElementById('action-footer');
@@ -736,6 +736,20 @@ function showEvaluation(score, total, percent, wrongsHTML) {
     <div class="eval-panel" style="border-color: ${color}; background: linear-gradient(135deg, #020617, ${color}22); margin-bottom: 40px;">
         <div style="font-size: 5rem; margin-bottom: 10px;">${emoji}</div>
         <h2 style="color: ${color}">التقييم النهائي</h2>
+        <div style="
+    display:inline-block;
+    margin:10px 0 20px;
+    padding:10px 25px;
+    border:1px solid ${color};
+    border-radius:30px;
+    background:${color}15;
+    color:${color};
+    font-size:1.1rem;
+    font-weight:900;
+">
+    <i class="fa-solid fa-book-open"></i>
+    المادة: ${subjectName}
+</div>
         <div style="font-size: 5rem; font-weight: 900; color: ${color}; text-shadow: 0 0 20px ${color}55;">${percent}%</div>
         <h3 style="color: #fff; margin: 15px 0;">${message}</h3>
         <p style="font-size: 1.2rem; opacity: 0.9;">أجبت على <b>${score}</b> من أصل <b>${total}</b> سؤال</p>
