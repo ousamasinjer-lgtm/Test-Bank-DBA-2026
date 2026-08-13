@@ -733,43 +733,107 @@ function showEvaluation(score, total, percent, wrongsHTML, subjectName) {
     else { color = "#ef4444"; emoji = "⚠️ ✍️"; message = "تحتاج لإعادة المذاكرة، حاول مرة أخرى"; }
 
     evalArea.innerHTML = `
-    <div class="eval-panel" style="border-color: ${color}; background: linear-gradient(135deg, #020617, ${color}22); margin-bottom: 40px;">
-        <div style="font-size: 5rem; margin-bottom: 10px;">${emoji}</div>
-        <h2 style="color: ${color}">التقييم النهائي</h2>
+    <div class="eval-panel" style="
+        border-color: ${color};
+        background: linear-gradient(135deg, #020617, ${color}22);
+        margin-bottom: 40px;
+    ">
+        
         <div style="
-    display:inline-block;
-    margin:10px 0 20px;
-    padding:10px 25px;
-    border:1px solid ${color};
-    border-radius:30px;
-    background:${color}15;
-    color:${color};
-    font-size:1.1rem;
-    font-weight:900;
-">
-    <i class="fa-solid fa-book-open"></i>
-    المادة: ${subjectName}
-</div>
-        <div style="font-size: 5rem; font-weight: 900; color: ${color}; text-shadow: 0 0 20px ${color}55;">${percent}%</div>
-        <h3 style="color: #fff; margin: 15px 0;">${message}</h3>
-        <p style="font-size: 1.2rem; opacity: 0.9;">أجبت على <b>${score}</b> من أصل <b>${total}</b> سؤال</p>
-        <button class="btn-main" style="background: ${color}; max-width: 300px;" onclick="location.reload()">إعادة الاختبار <i class="fa-solid fa-rotate-right"></i></button>
+            font-size: 5rem;
+            margin-bottom: 10px;
+        ">${emoji}</div>
+
+        <h2 style="
+            color: ${color};
+            margin: 10px 0;
+        ">التقييم النهائي</h2>
+
+        <!-- اسم المادة -->
+        <div style="
+            margin: 8px 0 20px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        ">
+            <i class="fa-solid fa-book-open" style="color: ${color};"></i>
+            المادة: ${subjectName}
+        </div>
+
+        <!-- النسبة -->
+        <div style="
+            font-size: 5rem;
+            font-weight: 900;
+            color: ${color};
+            text-shadow: 0 0 20px ${color}55;
+        ">${percent}%</div>
+
+        <!-- الرسالة -->
+        <h3 style="
+            color: #fff;
+            margin: 15px 0;
+        ">${message}</h3>
+
+        <!-- عدد الإجابات -->
+        <p style="
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin: 10px 0 20px;
+        ">
+            أجبت على <b>${score}</b> من أصل <b>${total}</b> سؤال
+        </p>
+
+        <!-- إعادة الاختبار -->
+        <button 
+            class="btn-main" 
+            style="
+                background: ${color};
+                max-width: 300px;
+            " 
+            onclick="location.reload()"
+        >
+            إعادة الاختبار 
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
     </div>
 
+    <!-- مراجعة الأخطاء -->
     <div style="margin-top: 50px;">
+        
         ${wrongsHTML !== "" ? `
-            <h2 style="text-align: center; color: var(--danger); margin-bottom: 25px;">
-                <i class="fa-solid fa-magnifying-glass"></i> مراجعة الإجابات الخاطئة
+            
+            <h2 style="
+                text-align: center;
+                color: var(--danger);
+                margin-bottom: 25px;
+            ">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                مراجعة الإجابات الخاطئة
             </h2>
+
             ${wrongsHTML}
+
         ` : `
-            <div style="text-align: center; padding: 40px; opacity: 0.5;">
-                <i class="fa-solid fa-check-double fa-3x" style="color: var(--success)"></i>
-                <h3>ممتاز! حصلت على الدرجة النهائية، لا توجد أخطاء.</h3>
+
+            <div style="
+                text-align: center;
+                padding: 40px;
+                opacity: 0.5;
+            ">
+                <i 
+                    class="fa-solid fa-check-double fa-3x" 
+                    style="color: var(--success)"
+                ></i>
+
+                <h3>
+                    ممتاز! حصلت على الدرجة النهائية، لا توجد أخطاء.
+                </h3>
             </div>
+
         `}
     </div>
-    `;
+`;
 }
 
 async function loadAdmin() {
